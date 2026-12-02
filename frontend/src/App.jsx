@@ -1,0 +1,157 @@
+import { useEffect, useState } from 'react';
+import axios from 'axios';
+import './App.css';
+
+const API = "http://localhost:3000/api";
+
+function App() {
+  const [products, setProducts] = useState([]);
+  const [cart, setCart] = useState([]);
+  const [customer, setCustomer] = useState("");
+  const [order, setOrder] = useState(null);
+  const [message, setMessage] = useState("");
+
+  // Get data produk dari backend
+  useEffect(() => {
+    axios.get(`${API}/products`)
+      .then((response) => setProducts(response.data))
+      .catch(() => setMessage("Gagal get produk"));
+  }, []);
+
+  // Menambahkan produk ke keranjang/cart
+  function addToCart(product) {
+    const existing = cart.find((item) => item.id === product.id);
+    if (existing) {
+      setCart(
+        cart.map((item) =>
+          item.id === product.id
+            ? { ...item, quantity: item.quantity + 1 }
+            : item
+        )
+      );
+    } else {
+      setCart([...cart, { ...product, quantity: 1 }]);
+    }
+  }
+
+  // Ubah jumlah barang
+  function updateQuantity(id, amount) {
+    setCart(
+      cart
+        .map((item) =>
+          item.id === id
+            ? { ...item, quantity: item.quantity + amount }
+            : item
+        )
+        .filter((item) => item.quantity > 0)
+    );
+  }
+
+  // Menghitung total belanja
+  const total = cart.reduce(
+    (sum, item) => sum + item.price * item.quantity,
+    0
+  );
+
+  // Checkout
+  async function checkout() {
+    if (!customer.trim()) {
+      setMessage("Nama wajib diisi");
+      return;
+    }
+    if (cart.length === 0) {
+      setMessage("Keranjang belanja kosong");
+      return;
+    }
+
+    try {
+      const response = await axios.post(`${API}/orders`, {
+        customer: customer.trim(),
+        items: cart.map((item) => ({
+          productId: item.id,
+          quantity: item.quantity
+        }))
+      });
+      setMessage(response.data.message);
+      setOrder(response.data.order);
+      setCart([]);
+      setCustomer("");
+
+      // Update stok produk
+      const result = await axios.get(`${API}/products`);
+      setProducts(result.data);
+    } catch (error) {
+      setMessage(error.response?.data?.message || "Gagal checkout");
+    }
+  }
+
+  return (
+    <div className="container">
+      <header>
+        <h1>Musique Magasin</h1>
+        <p>Jazz-Hop &amp; Vinyl Record Store</p>
+      </header>
+
+      <h2>Produk Tersedia</h2>
+      <div className="products">
+        {products.map((product) => (
+          <div className="product-card" key={product.id}>
+            <div>
+              <h3>{product.name}</h3>
+              <p>Harga : ${product.price.toLocaleString("id-ID")}</p>
+              <p>Stok : {product.stock}</p>
+            </div>
+            <button
+              disabled={product.stock === 0}
+              onClick={() => addToCart(product)}
+            >
+              {product.stock === 0 ? "Stok Habis" : "Tambah ke keranjang"}
+            </button>
+          </div>
+        ))}
+      </div>
+
+      <h2>Keranjang Belanja (Cart)</h2>
+      {cart.length === 0 && (
+        <p className="empty-cart">Keranjang masih kosong.</p>
+      )}
+      {cart.map((item) => (
+        <div className="cart-item" key={item.id}>
+          <span>
+            {item.name} - $
+            {(item.price * item.quantity).toLocaleString("id-ID")}
+          </span>
+          <div className="cart-controls">
+            <button onClick={() => updateQuantity(item.id, -1)}>-</button>
+            <span>{item.quantity}</span>
+            <button onClick={() => updateQuantity(item.id, 1)}>+</button>
+          </div>
+        </div>
+      ))}
+
+      <h3 className="total-box">Total: ${total.toLocaleString("id-ID")}</h3>
+
+      <div className="checkout-section">
+        <h2>Checkout</h2>
+        <input
+          type="text"
+          placeholder="nama pelanggan"
+          value={customer}
+          onChange={(e) => setCustomer(e.target.value)}
+        />
+        <button onClick={checkout}>Buat Pesanan</button>
+        {message && <p className="status-message">{message}</p>}
+      </div>
+
+      {order && (
+        <div className="order-summary">
+          <h4>Order #{order.id} Berhasil</h4>
+          <p>Pembeli: {order.customer}</p>
+          <p>Total: ${order.total.toLocaleString("id-ID")}</p>
+        </div>
+      )}
+    </div>
+  );
+}
+
+export default App;

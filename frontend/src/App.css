@@ -1,0 +1,304 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background: radial-gradient(circle at top, #152b22 0%, #0b1612 60%, #060d0a 100%);
+  color: #e4f1ea;
+  min-height: 100vh;
+  line-height: 1.6;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+.container {
+  width: 90%;
+  max-width: 1100px;
+  margin: 35px auto;
+}
+
+/* Header - Vinyl & Nuansa Hijau Nujabes */
+header {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #153829 0%, #1f4d39 55%, #0f291e 100%);
+  color: #edf7f1;
+  padding: 40px 36px;
+  border-radius: 22px;
+  margin-bottom: 35px;
+  border: 1px solid rgba(126, 217, 165, 0.28);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+}
+
+header::after {
+  content: "";
+  position: absolute;
+  right: -55px;
+  top: -55px;
+  width: 230px;
+  height: 230px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    #7fd9a5 0%,
+    #7fd9a5 14%,
+    #0b1712 15%,
+    #183629 33%,
+    #09130f 35%,
+    #183629 54%,
+    #070f0c 100%
+  );
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+header h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 40px;
+  color: #c8f5da;
+  margin-bottom: 6px;
+}
+
+header p {
+  font-size: 14px;
+  color: #9ad1b2;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+}
+
+/* Section Title */
+h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 28px;
+  margin: 34px 0 18px;
+  color: #7fd9a5;
+  border-bottom: 1px solid rgba(127, 217, 165, 0.22);
+  padding-bottom: 8px;
+}
+
+h3 {
+  margin-bottom: 10px;
+}
+
+/* Product Grid */
+.products {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.product-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: rgba(16, 34, 27, 0.88);
+  padding: 24px;
+  border-radius: 18px;
+  border: 1px solid rgba(127, 217, 165, 0.14);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.32);
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(127, 217, 165, 0.55);
+  box-shadow: 0 16px 32px rgba(72, 187, 120, 0.14);
+}
+
+.product-card h3 {
+  color: #e6f7ed;
+  font-size: 18px;
+  line-height: 1.4;
+}
+
+.product-card p {
+  color: #9ec4b0;
+  margin: 6px 0;
+  font-size: 14px;
+}
+
+.product-card button {
+  margin-top: 16px;
+  width: 100%;
+}
+
+/* Button - Hijau Zamrud & Mint */
+button {
+  background: linear-gradient(135deg, #3ea86d, #68cf93);
+  color: #07140d;
+  border: none;
+  padding: 11px 18px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 700;
+  transition: 0.2s ease;
+}
+
+button:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+
+button:disabled {
+  background: #24382e;
+  color: #6b8a79;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Shopping Cart */
+.empty-cart {
+  color: #8bb39d;
+  font-size: 14px;
+}
+
+.cart-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: rgba(16, 34, 27, 0.9);
+  padding: 14px 20px;
+  margin-bottom: 10px;
+  border-radius: 12px;
+  border: 1px solid rgba(127, 217, 165, 0.18);
+}
+
+.cart-item span:first-child {
+  flex: 1;
+  font-size: 14px;
+  color: #e4f1ea;
+}
+
+.cart-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.cart-item button {
+  padding: 6px 13px;
+  min-width: 34px;
+  background: #1b382b;
+  color: #8ce3b1;
+  border: 1px solid rgba(127, 217, 165, 0.35);
+}
+
+.cart-item button:hover {
+  background: #68cf93;
+  color: #07140d;
+}
+
+/* Total */
+.total-box {
+  background: linear-gradient(90deg, rgba(62, 168, 109, 0.2), rgba(127, 217, 165, 0.1));
+  color: #c8f5da;
+  border: 1px solid rgba(127, 217, 165, 0.32);
+  padding: 18px 22px;
+  border-radius: 12px;
+  margin: 22px 0;
+  font-size: 20px;
+}
+
+/* Checkout Tengah */
+.checkout-section {
+  max-width: 460px;
+  margin: 28px auto 0;
+  text-align: center;
+}
+
+.checkout-section h2 {
+  text-align: center;
+}
+
+input {
+  display: block;
+  width: 100%;
+  max-width: 420px;
+  margin: 14px auto 16px;
+  padding: 13px 16px;
+  border: 1px solid rgba(127, 217, 165, 0.25);
+  border-radius: 10px;
+  outline: none;
+  background: #10211a;
+  color: #edf7f1;
+}
+
+input:focus {
+  border-color: #7fd9a5;
+  box-shadow: 0 0 0 3px rgba(127, 217, 165, 0.18);
+}
+
+input::placeholder {
+  color: #6d917d;
+}
+
+/* Message & Order Summary */
+.status-message {
+  margin: 16px auto 0;
+  max-width: 420px;
+  padding: 12px 16px;
+  background: rgba(62, 168, 109, 0.16);
+  border: 1px solid rgba(127, 217, 165, 0.35);
+  color: #c8f5da;
+  border-radius: 10px;
+  font-size: 14px;
+  text-align: center;
+}
+
+.order-summary {
+  max-width: 460px;
+  margin: 22px auto 0;
+  padding: 18px 22px;
+  background: rgba(16, 34, 27, 0.92);
+  border: 1px solid rgba(127, 217, 165, 0.35);
+  border-radius: 14px;
+  text-align: center;
+}
+
+.order-summary h4 {
+  color: #7fd9a5;
+  margin-bottom: 6px;
+}
+
+.order-summary p {
+  font-size: 14px;
+  color: #c5e3d2;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .products {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .container {
+    width: 94%;
+  }
+}
+
+@media (max-width: 520px) {
+  .products {
+    grid-template-columns: 1fr;
+  }
+
+  header {
+    padding: 28px 22px;
+  }
+
+  header h1 {
+    font-size: 30px;
+  }
+
+  .cart-item {
+    flex-wrap: wrap;
+  }
+}
